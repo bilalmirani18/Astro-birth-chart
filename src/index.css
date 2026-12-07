@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  :root[data-theme="midnight"] {
+    --bg-midnight: #0B1020;
+    --bg-surface: #101729;
+    --bg-card: #171F35;
+    --accent-lavender: #B8A5FF;
+    --accent-gold: #D9B76E;
+    --accent-gold-hover: #e5c784;
+    --text-primary: #F5F3FF;
+    --text-muted: #A5ADC4;
+    --btn-ink: #0B1020;
+    --header-bg: rgba(11, 16, 32, 0.90);
+    --border-hairline: rgba(184, 165, 255, 0.16);
+    --star-glow: rgba(184, 165, 255, 0.06);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="parchment"] {
+    --bg-midnight: #F6F1E6;
+    --bg-surface: #EFE8D8;
+    --bg-card: #FFFDF8;
+    --accent-lavender: #58459B;
+    --accent-gold: #9A6B1A;
+    --accent-gold-hover: #7D5512;
+    --text-primary: #182033;
+    --text-muted: #4C5670;
+    --btn-ink: #FFFDF8;
+    --header-bg: rgba(246, 241, 230, 0.92);
+    --border-hairline: rgba(88, 69, 155, 0.18);
+    --star-glow: rgba(154, 107, 26, 0.06);
+    color-scheme: light;
+  }
+
+  :root[data-theme="obsidian"] {
+    --bg-midnight: #07090F;
+    --bg-surface: #0E121B;
+    --bg-card: #141925;
+    --accent-lavender: #9CB4D8;
+    --accent-gold: #E5C57B;
+    --accent-gold-hover: #F0D493;
+    --text-primary: #F3F5FA;
+    --text-muted: #9BA5BA;
+    --btn-ink: #07090F;
+    --header-bg: rgba(7, 9, 15, 0.92);
+    --border-hairline: rgba(156, 180, 216, 0.18);
+    --star-glow: rgba(156, 180, 216, 0.05);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="amethyst"] {
+    --bg-midnight: #120B1F;
+    --bg-surface: #1B112D;
+    --bg-card: #221638;
+    --accent-lavender: #C7B2FF;
+    --accent-gold: #E4A58B;
+    --accent-gold-hover: #EEB8A2;
+    --text-primary: #F8F3FF;
+    --text-muted: #B6A9CE;
+    --btn-ink: #120B1F;
+    --header-bg: rgba(18, 11, 31, 0.92);
+    --border-hairline: rgba(199, 178, 255, 0.18);
+    --star-glow: rgba(228, 165, 139, 0.07);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="sage"] {
+    --bg-midnight: #0A1514;
+    --bg-surface: #10201E;
+    --bg-card: #152A26;
+    --accent-lavender: #8CC5B1;
+    --accent-gold: #D9B76E;
+    --accent-gold-hover: #E6C783;
+    --text-primary: #F1F8F5;
+    --text-muted: #9DB8B0;
+    --btn-ink: #0A1514;
+    --header-bg: rgba(10, 21, 20, 0.92);
+    --border-hairline: rgba(140, 197, 177, 0.18);
+    --star-glow: rgba(140, 197, 177, 0.06);
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-midnight);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-midnight);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle celestial starfield canvas background */
+.celestial-backdrop {
+  background-color: var(--bg-midnight);
+  background-image:
+    radial-gradient(1px 1px at 14% 18%, rgba(245, 243, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 38% 12%, rgba(217, 183, 110, 0.25), transparent),
+    radial-gradient(1.5px 1.5px at 72% 22%, rgba(184, 165, 255, 0.28), transparent),
+    radial-gradient(1px 1px at 86% 42%, rgba(245, 243, 255, 0.22), transparent),
+    radial-gradient(1px 1px at 24% 68%, rgba(184, 165, 255, 0.20), transparent),
+    radial-gradient(1.5px 1.5px at 62% 78%, rgba(217, 183, 110, 0.22), transparent),
+    radial-gradient(1px 1px at 91% 84%, rgba(245, 243, 255, 0.25), transparent),
+    radial-gradient(ellipse 80% 50% at 50% 0%, var(--star-glow), transparent 70%);
+}
+
+html[data-theme="parchment"] .celestial-backdrop {
+  background-color: var(--bg-midnight);
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 18%, rgba(88, 69, 155, 0.16), transparent),
+    radial-gradient(1.2px 1.2px at 38% 12%, rgba(154, 107, 26, 0.18), transparent),
+    radial-gradient(1.5px 1.5px at 72% 22%, rgba(88, 69, 155, 0.14), transparent),
+    radial-gradient(ellipse 80% 50% at 50% 0%, var(--star-glow), transparent 70%);
+}
+
+/* Global theme token overrides for non-default themes */
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#0B1020\] {
+  background-color: var(--bg-midnight) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#0B1020\]\/90 {
+  background-color: var(--header-bg) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#101729\],
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#101729\]\/45,
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#101729\]\/60 {
+  background-color: var(--bg-surface) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#171F35\],
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#151D32\] {
+  background-color: var(--bg-card) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#D9B76E\] {
+  background-color: var(--accent-gold) !important;
+  color: var(--btn-ink) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#D9B76E\]:hover,
+html[data-theme]:not([data-theme="midnight"]) .hover\:bg-\[\#e5c784\]:hover {
+  background-color: var(--accent-gold-hover) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .bg-\[\#B8A5FF\] {
+  background-color: var(--accent-lavender) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#F5F3FF\],
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#F5F3FF\]\/95,
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#F5F3FF\]\/90,
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#F5F3FF\]\/85 {
+  color: var(--text-primary) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#A5ADC4\],
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#A5ADC4\]\/90,
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#A5ADC4\]\/80,
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#A5ADC4\]\/75 {
+  color: var(--text-muted) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#D9B76E\],
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#D9B76E\]\/95,
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#D9B76E\]\/90 {
+  color: var(--accent-gold) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#B8A5FF\] {
+  color: var(--accent-lavender) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) .text-\[\#0B1020\] {
+  color: var(--btn-ink) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) [class*="border-\[\#B8A5FF\]"] {
+  border-color: var(--border-hairline) !important;
+}
+html[data-theme]:not([data-theme="midnight"]) [class*="border-\[\#D9B76E\]"] {
+  border-color: var(--accent-gold) !important;
+}
+
+/* Crisp legibility for light Celestial Parchment theme on interactive accents */
+html[data-theme="parchment"] .text-amber-200,
+html[data-theme="parchment"] .text-amber-200\/90,
+html[data-theme="parchment"] .text-amber-300 {
+  color: #8A5300 !important;
+}
+html[data-theme="parchment"] .text-pink-300 {
+  color: #9D174D !important;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print stylesheet for natal chart reports */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .celestial-backdrop {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-section {
+    display: block !important;
+    margin-top: 1.5rem !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .print-surface * {
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-surface .bg-\[\#101729\],
+  .print-surface .bg-\[\#101729\]\/45,
+  .print-surface .bg-\[\#0B1020\],
+  .print-surface .bg-\[\#0B1020\]\/35 {
+    background-color: #f8fafc !important;
+  }
+
+  .print-surface .text-\[\#F5F3FF\],
+  .print-text-dark {
+    color: #0f172a !important;
+  }
+
+  .print-surface .text-\[\#A5ADC4\],
+  .print-surface .text-\[\#A5ADC4\]\/75,
+  .print-surface .text-\[\#F5F3FF\]\/90,
+  .print-text-muted {
+    color: #334155 !important;
+  }
+
+  .print-surface .text-\[\#D9B76E\] {
+    color: #854d0e !important;
+  }
+
+  .print-surface .text-\[\#B8A5FF\] {
+    color: #4c1d95 !important;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}

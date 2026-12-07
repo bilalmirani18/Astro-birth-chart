@@ -1,0 +1,43 @@
+Options -MultiViews
+RewriteEngine On
+
+ErrorDocument 404 /404.php
+
+# Canonical 301 redirects from raw .php filenames to clean SEO URLs (prevents duplicate indexing)
+RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+birth-chart-calculator\.php[\s?] [NC]
+RewriteRule ^birth-chart-calculator\.php$ /birth-chart-calculator [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+pages/(zodiac-signs|planetary-placements|astrology-houses|planetary-aspects|moon-sign-calculator|rising-sign-calculator|synastry-compatibility|stellium-calculator|planetary-transits|about|contact|privacy-policy|terms)\.php[\s?] [NC]
+RewriteRule ^pages/([^/]+)\.php$ /$1 [R=301,L]
+
+# Strip trailing slash on non-directories
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# Dynamic domain-accurate SEO endpoints
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$ robots.php [L]
+
+# Clean SEO URLs mapped to PHP handlers (35 total indexable pages)
+RewriteRule ^birth-chart-calculator/?$ birth-chart-calculator.php [L]
+RewriteRule ^results/?$ results.php [L]
+RewriteRule ^moon-sign-calculator/?$ pages/moon-sign-calculator.php [L]
+RewriteRule ^rising-sign-calculator/?$ pages/rising-sign-calculator.php [L]
+RewriteRule ^synastry-compatibility/?$ pages/synastry-compatibility.php [L]
+RewriteRule ^stellium-calculator/?$ pages/stellium-calculator.php [L]
+RewriteRule ^planetary-transits/?$ pages/planetary-transits.php [L]
+RewriteRule ^zodiac-signs/?$ pages/zodiac-signs.php [L]
+RewriteRule ^zodiac-signs/(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)/?$ pages/zodiac-sign.php?sign=$1 [L,QSA]
+
+RewriteRule ^(sun-moon-rising-signs|rising-sign-guide|moon-sign-guide|tropical-vs-sidereal-astrology|house-systems-guide|retrograde-planets|elements-and-modalities|how-to-read-a-birth-chart)/?$ pages/guide.php?slug=$1 [L,QSA]
+
+RewriteRule ^planetary-placements/?$ pages/planetary-placements.php [L]
+RewriteRule ^astrology-houses/?$ pages/astrology-houses.php [L]
+RewriteRule ^planetary-aspects/?$ pages/planetary-aspects.php [L]
+RewriteRule ^about/?$ pages/about.php [L]
+RewriteRule ^contact/?$ pages/contact.php [L]
+RewriteRule ^privacy-policy/?$ pages/privacy-policy.php [L]
+RewriteRule ^terms/?$ pages/terms.php [L]
